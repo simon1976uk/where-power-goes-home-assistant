@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Where Power Goes",
+        "description": "Live energy figures for Great Britain. Your region letter is on your electricity bill, or search your postcode on the site.",
+        "data": {
+          "region": "Your electricity region",
+          "url": "Site address"
+        }
+      },
+      "reconfigure": {
+        "title": "Change your region",
+        "description": "Your sensors keep their names, so dashboards and automations carry on working. Choose No region to remove the regional ones.",
+        "data": {
+          "region": "Your electricity region",
+          "url": "Site address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The site isn't answering at that address."
+    },
+    "abort": {
+      "already_configured": "It's already set up.",
+      "reconfigure_successful": "Saved. The new figures are loading now."
+    }
+  }
+}

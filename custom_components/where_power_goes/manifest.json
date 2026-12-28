@@ -1,0 +1,14 @@
+{
+  "domain": "where_power_goes",
+  "name": "Where Power Goes",
+  "codeowners": [
+    "@simon1976uk"
+  ],
+  "config_flow": true,
+  "documentation": "https://wherepowergoes.co.uk",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/simon1976uk/where-power-goes-home-assistant/issues",
+  "requirements": [],
+  "version": "0.2.1"
+}

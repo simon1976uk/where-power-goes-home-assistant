@@ -1,0 +1,49 @@
+blueprint:
+  name: Run it when power is cleanest
+  description: >-
+    Turn on the "loaded and ready" switch and this waits for the cleanest hours
+    in the next day, then turns on the plug. If the forecast is missing, it
+    starts straight away. If Home Assistant restarts while it is waiting, turn
+    the switch off and on again.
+  domain: automation
+  input:
+    ready:
+      name: Loaded and ready
+      description: A toggle helper you turn on when the machine is loaded.
+      selector:
+        entity:
+          domain: input_boolean
+    cleanest:
+      name: Cleanest time to use power
+      description: The sensor from Where Power Goes.
+      selector:
+        entity:
+          domain: sensor
+          device_class: timestamp
+    plug:
+      name: Plug to turn on
+      selector:
+        entity:
+          domain: switch
+mode: restart
+trigger:
+  - platform: state
+    entity_id: !input ready
+    from: "off"
+    to: "on"
+variables:
+  cleanest_sensor: !input cleanest
+  # Read once, at the start, so a new forecast can't keep putting it off
+  start_at: "{{ as_timestamp(states(cleanest_sensor), 0) }}"
+action:
+  - delay:
+      seconds: "{{ [0, (start_at | float(0)) - as_timestamp(now())] | max | int }}"
+  - condition: state
+    entity_id: !input ready
+    state: "on"
+  - service: switch.turn_on
+    target:
+      entity_id: !input plug
+  - service: input_boolean.turn_off
+    target:
+      entity_id: !input ready
