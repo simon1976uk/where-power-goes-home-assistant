@@ -9,7 +9,7 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands license   # no licence chosen yet: needed only to join the default HACS list
+          ignore: brands
   hassfest:
     runs-on: ubuntu-latest
     steps:

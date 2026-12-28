@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Where Power Goes cards preview</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#212121;font:15px system-ui;--header-height:56px}body.dark{background:#111;color:#e1e1e1}
+header{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px;background:#fff;border-bottom:1px solid #ddd;overflow-x:auto}.dark header{background:#1c1c1c;border-color:#333}
+button,select{flex:none;height:40px;padding:0 14px;border:1px solid #8888;border-radius:10px;background:none;color:inherit;font:inherit}button[aria-pressed=true]{background:#03a9f4;color:#000}option{color:#000}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:12px;max-width:1400px;margin:auto}#cards>[data-c=map]{grid-row:span 2}#cards>[data-c=mix-day]{grid-column:span 1}[hidden]{display:none!important}</style></head>
+<body><header><button id="p">Panel</button><button id="c">Cards</button><button id="d">Dark</button><select id="r" aria-label="Region"></select></header><main></main>
+<script type="module">
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), state = {view: q.get('view') || 'panel', dark: q.has('dark'), region: q.get('region') ?? 'A'}, main = document.querySelector('main');
+for (const [v, n] of Object.entries({none: 'No region', A: 'East England', B: 'East Midlands', C: 'London', D: 'North Wales, Merseyside and Cheshire', E: 'West Midlands', F: 'North East England', G: 'North West England', H: 'Southern England', J: 'South East England', K: 'South Wales', L: 'South West England', M: 'Yorkshire', N: 'South and Central Scotland', P: 'North Scotland'})) $('r').add(new Option(n, v, false, v === state.region));
+const go = () => location.search = new URLSearchParams({view: state.view, region: state.region, ...(state.dark ? {dark: 1} : {})});
+$('p').onclick = () => { state.view = 'panel'; go(); }; $('c').onclick = () => { state.view = 'cards'; go(); }; $('d').onclick = () => { state.dark = !state.dark; go(); }; $('r').onchange = e => { state.region = e.target.value; go(); };
+$('p').ariaPressed = state.view === 'panel'; $('c').ariaPressed = state.view === 'cards'; $('d').ariaPressed = state.dark; document.body.classList.toggle('dark', state.dark); if (q.has('bare')) { document.querySelector('header').hidden = true; document.body.style.setProperty('--header-height', '0px'); }   // for the README's pictures
+await import('/where_power_goes/where-power-goes.js');
+const hass = {themes: {darkMode: state.dark}, callWS: async ({type}) => { if (q.has('fail')) throw new Error("Where Power Goes isn't answering"); const r = await fetch(`/ws/${type.split('/')[1]}?region=${state.region}`); if (!r.ok) throw new Error("Where Power Goes isn't answering"); return r.json(); }};
+const add = (type, config) => { const e = document.createElement(type); e.setConfig(config); e.hass = hass; e.dataset.c = config.card || ''; return e; };
+if (state.view === 'panel') main.append(add('where-power-goes-panel', {menu_gap: q.has('gap')}));
+else { main.id = 'cards'; const all = customElements.get('where-power-goes-card').getConfigForm().schema[0].selector.select.options; main.append(...all.map(o => add('where-power-goes-card', {card: o.value}))); }
+</script></body></html>

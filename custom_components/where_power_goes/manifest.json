@@ -5,10 +5,15 @@
     "@simon1976uk"
   ],
   "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
   "documentation": "https://wherepowergoes.co.uk",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/simon1976uk/where-power-goes-home-assistant/issues",
   "requirements": [],
-  "version": "0.2.1"
+  "version": "0.3.0"
 }
