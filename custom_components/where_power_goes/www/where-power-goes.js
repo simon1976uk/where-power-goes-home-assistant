@@ -47,7 +47,7 @@
       const p = d.carbon.map(([t, v]) => [+new Date(t), v]).filter(q => q[0] < Date.now() + 25 * 36e5); if (p.length < 6) return '';
       const t0 = p[0][0], t1 = p.at(-1)[0], base = h - 22, top = 26, max = Math.max(...p.map(q => q[1]), 40) * 1.1, x = t => (t - t0) / (t1 - t0) * w, y = v => base - v / max * (base - top), at = q => [x(q[0]), y(q[1])];
       const s = Math.max(t0, +new Date(d.best?.start)), e = Math.min(t1, +new Date(d.best?.end)), good = e > s, inside = p.filter(q => q[0] >= s && q[0] <= e);
-      return svg(w, h, `<path d="${line([[0, base], ...p.map(at), [w, base]])}Z" fill="#fff" fill-opacity=".16"/>${good ? `<rect x="${x(s)}" y="${top - 4}" width="${x(e) - x(s)}" height="${base - top + 4}" rx="8" fill="var(--bolt)"/>` : ''}<path d="${line(p.map(at))}" class="ln" stroke="#fff"/>${good && inside.length > 1 ? `<path d="${line(inside.map(at))}" class="ln" stroke="#15143a"/>` : ''}${good ? text(Math.max(30, Math.min(w - 30, (x(s) + x(e)) / 2)), top - 10, 'Cleanest', 'bolt', 'middle') : ''}${text(0, h - 5, 'Now', 'foot')}${hours(t0, t1, w, h - 5, 36)}`, `Carbon forecast for the next day. Cleanest time: ${bestText(d.best)}`);
+      return svg(w, h, `<path d="${line([[0, base], ...p.map(at), [w, base]])}Z" fill="#fff" fill-opacity=".16"/>${good ? `<rect x="${x(s)}" y="${top - 4}" width="${x(e) - x(s)}" height="${base - top + 4}" rx="8" fill="var(--bolt)"/>` : ''}<path d="${line(p.map(at))}" class="ln" stroke="#fff"/>${good && inside.length > 1 ? `<path d="${line(inside.map(at))}" class="ln" stroke="#102a43"/>` : ''}${good ? text(Math.max(30, Math.min(w - 30, (x(s) + x(e)) / 2)), top - 10, 'Cleanest', 'bolt', 'middle') : ''}${text(0, h - 5, 'Now', 'foot')}${hours(t0, t1, w, h - 5, 36)}`, `Carbon forecast for the next day. Cleanest time: ${bestText(d.best)}`);
     },
     mix(d, w, h) {
       const g = d.mix; if (g.length < 6) return '';
@@ -134,8 +134,8 @@
   }
 
   const CSS = `
-:host{display:block;height:100%;color-scheme:light;--bg:#fff;--ground:#e7e8ff;--soft:#f1f1fd;--line:#d9daf2;--ink:#15143a;--mute:#5a5a80;--link:#3a2fe0;--hero:#3a2fe0;--bolt:#ffe14d;--cut:#d32f3a;--waste:#9a6700;--nuclear:#6a4ce2;--gas:#e8601c;--wind:#009e80;--solar:#c28400;--hydro:#257de0;--biomass:#008a17;--imports:#e0558e;--other:#555a7b;--c:var(--link);--sans:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;--show:"Red Hat Display",var(--sans)}
-:host([dark]){color-scheme:dark;--bg:#151c45;--ground:#0b1030;--soft:#212a5c;--line:#323c75;--ink:#f3f4ff;--mute:#aeb4dc;--link:#a9b0ff;--cut:#ff7b7c;--waste:#ffc247;--nuclear:#9887ef;--gas:#e76624;--wind:#00a888;--solar:#d28e05;--hydro:#338ced;--biomass:#0aac23;--imports:#e24d8b;--other:#a3a9cc}
+:host{display:block;height:100%;color-scheme:light;--bg:#fff;--ground:#d9f1fc;--soft:#ecf7fd;--line:#cbe2ee;--ink:#102a43;--mute:#48637a;--link:#0c5a8c;--hero:linear-gradient(#146a95,#0c5a8c);--bolt:#ffe14d;--cut:#d32f3a;--waste:#9a6700;--nuclear:#6a4ce2;--gas:#e8601c;--wind:#009e80;--solar:#c28400;--hydro:#257de0;--biomass:#008a17;--imports:#e0558e;--other:#555a7b;--c:var(--link);--sans:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;--show:"Red Hat Display",var(--sans)}
+:host([dark]){color-scheme:dark;--bg:#182350;--ground:#0c1338;--soft:#243268;--line:#35488f;--ink:#f2f8ff;--mute:#b0c3e2;--link:#8fd0f7;--hero:linear-gradient(#0e4a72,#082c4b);--cut:#ff7b7c;--waste:#ffc247;--nuclear:#9887ef;--gas:#e76624;--wind:#00a888;--solar:#d28e05;--hydro:#338ced;--biomass:#0aac23;--imports:#e24d8b;--other:#a3a9cc}
 *{box-sizing:border-box;min-width:0}.root{height:100%;container-type:inline-size;font:16px/1.4 var(--sans);color:var(--ink)}
 h1,h2,p{margin:0}a{color:inherit;text-decoration:none}svg{display:block;max-width:100%}
 .box{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;padding:14px 16px;border-radius:20px;background:var(--bg)}
