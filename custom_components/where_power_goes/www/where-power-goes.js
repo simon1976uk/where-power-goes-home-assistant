@@ -117,12 +117,12 @@
     'gas-storage': ['Gas in storage', d => box({title: 'Gas in storage', go: 'data/gas-storage', fig: val(d.figures['gas-storage'], n0), unit: '% full', note: 'Britain’s stores', body: pic('tank', 120)})],
     frequency: ['Grid frequency', d => box({title: 'Grid frequency', go: 'data/frequency', fig: val(d.figures.frequency, v => v.toFixed(2)), unit: 'Hz', note: 'Steady is close to 50', body: pic('dial', 140)})],
   };
-  const BOLT = '<svg viewBox="0 0 24 24" width="22" height="22" fill="var(--bolt)" aria-hidden="true"><path d="M14 1 4 14h7l-1 9 10-13h-7z"/></svg>';
+  const LOGO = '<svg viewBox="0 0 48 36" width="32" height="24" fill="none" stroke="var(--bolt)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8 12 29 21 12 29 29 41 7M31 6.5 41.5 6 43 16"/></svg>';
   function panel(d) {
     const f = d.figures, r = d.region, b = d.best;
     return `<div class="panel">
       <div class="p-map">${CARDS.map[1](d)}</div>
-      <section class="box hero p-hero"><div class="top"><a class="brand" href="${SITE}" target="_blank" rel="noreferrer">${BOLT}Where Power Goes</a><span>${d.at ? `Updated ${clock(d.at)}` : ''}</span></div>${INFO}
+      <section class="box hero p-hero"><div class="top"><a class="brand" href="${SITE}" target="_blank" rel="noreferrer">${LOGO}Where Power Goes</a><span>${d.at ? `Updated ${clock(d.at)}` : ''}</span></div>${INFO}
         <div class="lead"><h1>${esc(d.headline || 'Britain’s electricity now')}</h1><div class="best"><span>Cleanest time to use power</span><strong>${bestText(b)}</strong><span>${b && has(f['carbon-intensity']) && !b.now ? `${n0(b.carbon)} g of carbon a unit, against ${n0(f['carbon-intensity'])} g now` : ''}</span></div></div>${pic('best', 140)}</section>
       <div class="p-mid">${CARDS['mix-day'][1](d)}${CARDS['wasted-wind'][1](d)}</div>
       <div class="p-foot">

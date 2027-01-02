@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.1 (2 January 2027)
+
+- New logo, a W that turns into an arrow, on the display panel and the integration's icon. Nothing else changes.
+
 ## 0.3.0 (28 December 2026)
 
 - New display panel: Britain's electricity on one screen, for a wall tablet.
