@@ -46,9 +46,12 @@ class Preview(SimpleHTTPRequestHandler):
         if url.path == "/":
             return self.say((HERE / "preview.html").read_bytes(), "text/html; charset=utf-8")
         if url.path.startswith("/where_power_goes/"):
-            file = PART / "www" / Path(url.path).name
+            name = url.path.rsplit("/", 1)[-1]
+            file = next((f for f in (PART / "www").iterdir() if f.name == name and f.is_file()), None)
+            if not file:
+                return self.send_error(404)
             kind = {".js": "text/javascript", ".woff2": "font/woff2"}.get(file.suffix, "text/plain")
-            return self.say(file.read_bytes(), kind) if file.is_file() else self.send_error(404)
+            return self.say(file.read_bytes(), kind)
         try:
             if url.path == "/ws/display":
                 region = parse_qs(url.query).get("region", ["none"])[0]
